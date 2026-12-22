@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>75% Attendance & Bunk Tracker</title>
+  <link rel="stylesheet" href="style4.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <h1>📊 75% Attendance Manager</h1>
+      <div class="target-control">
+        <label for="target-percent">Target %:</label>
+        <input type="number" id="target-percent" value="75" min="1" max="100">
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Overall Summary -->
+    <section class="summary-bar card">
+      <div>
+        <span class="label">Overall Attendance</span>
+        <h2 id="overall-percent">0.0%</h2>
+      </div>
+      <div>
+        <span class="label">Total Classes</span>
+        <h2 id="overall-classes">0 / 0</h2>
+      </div>
+      <div>
+        <span class="label">Overall Status</span>
+        <p id="overall-status" class="status-badge neutral">No Data</p>
+      </div>
+    </section>
+
+    <!-- Add Subject Form -->
+    <section class="card">
+      <h3>Add New Subject</h3>
+      <form id="subject-form" class="add-form">
+        <input type="text" id="sub-name" placeholder="Subject Name (e.g., DBMS)" required>
+        <input type="number" id="sub-attended" placeholder="Classes Attended" min="0" required>
+        <input type="number" id="sub-total" placeholder="Total Classes Held" min="1" required>
+        <button type="submit" class="btn-primary">+ Add Subject</button>
+      </form>
+    </section>
+
+    <!-- Subject Cards Grid -->
+    <section id="subjects-grid" class="subjects-grid">
+      <!-- Dynamic subject cards appear here -->
+    </section>
+    <p id="empty-msg" class="empty-msg">Add your subjects above to calculate safe bunks or required classes.</p>
+  </main>
+
+  <script src="script1.js"></script>
+</body>
+</html>

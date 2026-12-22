@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Study & SGPA Tracker</title>
+  <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header class="navbar">
+    <div class="container">
+      <h1>🎓 Academic & SGPA Tracker</h1>
+      <button id="theme-toggle" aria-label="Toggle Dark Mode">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Top Summary Cards -->
+    <section class="summary-grid" aria-label="Academic Summary">
+      <div class="card">
+        <h3>Current SGPA</h3>
+        <p id="sgpa-display" class="metric">0.00</p>
+      </div>
+      <div class="card">
+        <h3>Total Credits</h3>
+        <p id="credits-display" class="metric">0</p>
+      </div>
+      <div class="card">
+        <h3>Approx. Percentage</h3>
+        <p id="percentage-display" class="metric">0.0%</p>
+      </div>
+    </section>
+
+    <!-- Target Goal Progress Bar -->
+    <section class="goal-section card">
+      <div class="goal-header">
+        <label for="target-sgpa">Target SGPA Goal:</label>
+        <input type="number" id="target-sgpa" step="0.1" min="0" max="10" value="8.5">
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+      <p id="goal-status" class="helper-text">Add subjects below to track your target progress.</p>
+    </section>
+
+    <!-- Main Split Workspace -->
+    <div class="workspace-grid">
+      
+      <!-- Left Column: Input Form -->
+      <section class="form-section card">
+        <h2>Add Subject</h2>
+        <form id="subject-form">
+          <div class="form-group">
+            <label for="subject-name">Subject Name</label>
+            <input type="text" id="subject-name" placeholder="e.g., Data Structures" required>
+          </div>
+
+          <div class="form-group">
+            <label for="subject-credits">Credits</label>
+            <input type="number" id="subject-credits" min="1" max="10" placeholder="e.g., 4" required>
+          </div>
+
+          <div class="form-group">
+            <label for="subject-grade">Grade (10-Point Scale)</label>
+            <select id="subject-grade" required>
+              <option value="" disabled selected>Select Grade</option>
+              <option value="10">O (Outstanding - 10)</option>
+              <option value="9">A+ (Excellent - 9)</option>
+              <option value="8">A (Very Good - 8)</option>
+              <option value="7">B+ (Good - 7)</option>
+              <option value="6">B (Above Average - 6)</option>
+              <option value="5">C (Average - 5)</option>
+              <option value="4">P (Pass - 4)</option>
+              <option value="0">F (Fail - 0)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary">+ Add to Semester</button>
+        </form>
+      </section>
+
+      <!-- Right Column: Subject Table -->
+      <section class="list-section card">
+        <div class="list-header">
+          <h2>Semester Subjects</h2>
+          <button id="clear-all-btn" class="btn-danger">Clear All</button>
+        </div>
+
+        <div class="table-responsive">
+          <table id="subjects-table">
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Credits</th>
+                <th>Grade</th>
+                <th>Points</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="subjects-body">
+              <!-- JavaScript will dynamically insert rows here -->
+            </tbody>
+          </table>
+        </div>
+        <p id="empty-state" class="empty-msg">No subjects added yet.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

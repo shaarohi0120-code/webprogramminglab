@@ -1,0 +1,119 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* Navbar Container */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1c1c1c;
+    color: #ffffff;
+    padding: 15px 30px;
+    position: relative;
+}
+
+/* Logo Styling */
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Desktop Navigation Links */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* Right Actions (Cart & Login) */
+.nav-actions {
+    display: flex;
+    gap: 20px;
+    font-weight: bold;
+}
+
+.nav-actions a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.nav-actions a:hover {
+    text-decoration: underline;
+}
+
+/* Hide Checkbox and Hamburger Icon on Desktop */
+#menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Main Content Area */
+.content {
+    padding: 20px 10px;
+}
+
+.content h1 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.content p {
+    font-size: 16px;
+}
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    /* Show Hamburger Icon in the Center */
+    .hamburger {
+        display: block;
+    }
+
+    /* Hide Links by Default on Small Screens */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        background-color: #2c2c2c;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        padding: 20px 0;
+        gap: 20px;
+        z-index: 1000;
+    }
+
+    /* Show Dropdown Menu When Checkbox is Checked */
+    #menu-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+}

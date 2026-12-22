@@ -1,0 +1,42 @@
+body {
+    font-family: "Times New Roman", Times, serif;
+    margin: 20px;
+}
+
+.container {
+    border: 2px solid #000000;
+    padding: 8px 8px 30px 8px;
+}
+
+.header-banner {
+    background-color: #d9d9d9;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.highlight {
+    color: #ff0000;
+}
+
+.nav-row {
+    margin-bottom: 10px;
+}
+
+.nav-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #000000;
+    padding: 8px 6px;
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+.blue {
+    background-color: #b7d7e8;
+}
+
+.green {
+    background-color: #98fb98;
+}
