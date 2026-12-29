@@ -1,0 +1,502 @@
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #ffffff;
+  color: #141414;
+  line-height: 1.5;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 5%;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid #e5e5e5;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  color: #e50914;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #555555;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #141414;
+  font-weight: 700;
+}
+
+.btn-signin {
+  background-color: #e50914;
+  color: #ffffff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-signin:hover {
+  background-color: #c11119;
+}
+
+/* Hero Banner */
+.hero {
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.95) 45%, rgba(255, 255, 255, 0.4)),
+              url('https://unsplash.com') center/cover no-repeat;
+  padding: 90px 5%;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #ffe5e7;
+  color: #e50914;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  color: #111111;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #444444;
+  margin-bottom: 24px;
+}
+
+.email-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.email-form input {
+  flex: 1;
+  min-width: 240px;
+  padding: 14px 16px;
+  font-size: 16px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #141414;
+}
+
+.email-form input:focus {
+  outline: 2px solid #e50914;
+  border-color: transparent;
+}
+
+.email-form button {
+  background-color: #e50914;
+  color: #ffffff;
+  border: none;
+  padding: 14px 26px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.email-form button:hover {
+  background-color: #c11119;
+}
+
+/* Movie Rows */
+.content {
+  padding: 40px 5%;
+}
+
+.row h2 {
+  font-size: 22px;
+  margin-bottom: 16px;
+  color: #141414;
+}
+
+.row-posters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.poster-card {
+  background-color: #f9f9f9;
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.poster-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.poster-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+.poster-info {
+  padding: 12px;
+}
+
+.poster-info h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.poster-info span {
+  font-size: 13px;
+  color: #666666;
+}
+
+/* FAQ Accordion */
+.faq-section {
+  max-width: 800px;
+  margin: 60px auto 20px;
+}
+
+.faq-section h2 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+
+.faq-item {
+  background-color: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.faq-item summary {
+  padding: 18px 20px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-item summary::after {
+  content: '+';
+  font-size: 24px;
+  color: #e50914;
+}
+
+.faq-item[open] summary::after {
+  content: '−';
+}
+
+.faq-item p {
+  padding: 0 20px 18px;
+  color: #444444;
+  border-top: 1px solid #e5e5e5;
+  padding-top: 14px;
+}
+
+/* Footer */
+.footer {
+  background-color: #f8f8f8;
+  border-top: 1px solid #e5e5e5;
+  padding: 40px 5%;
+  color: #666666;
+  font-size: 14px;
+}
+
+.footer p {
+  margin-bottom: 20px;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.footer-links a {
+  color: #666666;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+  color: #141414;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  .hero h1 {
+    font-size: 32px;
+  }
+}
+/* Clickable Poster Links */
+.poster-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* Back Button in Navbar */
+.btn-back {
+  text-decoration: none;
+  color: #141414;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 8px 16px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.btn-back:hover {
+  background-color: #f0f0f0;
+}
+
+/* Movie Details Hero Section */
+.movie-hero {
+  background-size: cover;
+  background-position: center;
+  padding: 70px 5%;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.movie-hero-content {
+  max-width: 650px;
+}
+
+.movie-hero h1 {
+  font-size: 46px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  color: #111111;
+}
+
+/* Metadata Row */
+.movie-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #444444;
+  margin-bottom: 22px;
+}
+
+.match-score {
+  color: #1a8917;
+  font-weight: 700;
+}
+
+.age-badge,
+.hd-badge {
+  border: 1px solid #999999;
+  padding: 2px 7px;
+  font-size: 12px;
+  border-radius: 3px;
+  color: #222222;
+}
+
+/* Play & My List Buttons */
+.movie-actions {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.btn-play {
+  background-color: #e50914;
+  color: #ffffff;
+  border: none;
+  padding: 12px 28px;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-play:hover {
+  background-color: #c11119;
+}
+
+.btn-mylist {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: #141414;
+  border: 1px solid #cccccc;
+  padding: 12px 24px;
+  font-size: 17px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-mylist:hover {
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+/* Synopsis & Credits */
+.movie-desc {
+  font-size: 17px;
+  color: #222222;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.movie-credits p {
+  font-size: 14px;
+  color: #555555;
+  margin-bottom: 6px;
+}
+
+.movie-credits strong {
+  color: #141414;
+}
+/* Episodes Section */
+.episodes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 12px;
+}
+
+.season-label {
+  background-color: #f5f5f5;
+  border: 1px solid #cccccc;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.episodes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.episode-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: #f9f9f9;
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+  padding: 16px;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.episode-card:hover {
+  background-color: #f2f2f2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.episode-num {
+  font-size: 22px;
+  font-weight: 700;
+  color: #666666;
+  min-width: 28px;
+  text-align: center;
+}
+
+.episode-card img {
+  width: 150px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.episode-info {
+  flex: 1;
+}
+
+.episode-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.episode-top h3 {
+  font-size: 17px;
+  color: #141414;
+}
+
+.episode-top span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #555555;
+}
+
+.episode-info p {
+  font-size: 14px;
+  color: #555555;
+  line-height: 1.45;
+}
+
+@media (max-width: 600px) {
+  .episode-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .episode-card img {
+    width: 100%;
+    height: 160px;
+  }
+}

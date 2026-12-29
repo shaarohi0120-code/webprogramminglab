@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Show Details - Netflix Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="project.html" class="logo" style="text-decoration: none;">NETFLIX</a>
+    <a href="project.html" class="btn-back">&larr; Back to Browse</a>
+  </header>
+
+  <!-- Netflix-Style Show Hero Banner -->
+  <section class="movie-hero" id="show-banner">
+    <div class="movie-hero-content">
+      <span class="badge">NETFLIX SERIES</span>
+      <h1 id="show-title">Loading...</h1>
+
+      <!-- Metadata Row -->
+      <div class="movie-meta">
+        <span class="match-score" id="show-match">98% Match</span>
+        <span id="show-year">2026</span>
+        <span class="age-badge" id="show-rating">U/A 16+</span>
+        <span id="show-seasons">3 Seasons</span>
+        <span class="hd-badge">4K Ultra HD</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="movie-actions">
+        <button class="btn-play">&#9654; Play S1:E1</button>
+        <button class="btn-mylist">+ My List</button>
+      </div>
+
+      <!-- Synopsis -->
+      <p class="movie-desc" id="show-desc">Show description goes here.</p>
+
+      <!-- Cast & Genres -->
+      <div class="movie-credits">
+        <p><strong>Starring:</strong> <span id="show-cast">Actor 1, Actor 2</span></p>
+        <p><strong>Genres:</strong> <span id="show-genre">Drama</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Netflix Episodes Section -->
+  <main class="content">
+    <div class="episodes-header">
+      <h2>Episodes</h2>
+      <span class="season-label" id="season-badge">Season 1</span>
+    </div>
+
+    <div class="episodes-list" id="episodes-container">
+      <!-- Episodes load automatically here -->
+    </div>
+  </main>
+
+  <!-- Data for All 4 TV Shows -->
+  <script>
+    const shows = {
+      crown: {
+        title: "The Last Dynasty",
+        match: "98% Match",
+        year: "2026",
+        rating: "U/A 16+",
+        seasons: "3 Seasons",
+        desc: "Set in 18th-century royal courts, rival heirs battle for succession while secret alliances threaten to tear the kingdom apart from within.",
+        cast: "Siddharth Malhotra, Aditi Rao, Naseeruddin Shah",
+        genre: "Historical Drama, Political, Period Piece",
+        banner: "last dystny.jpg",
+        episodes: [
+          { num: 1, title: "The Iron Throne", duration: "54m", desc: "An unexpected royal decree throws the palace into chaos on the eve of the coronation.", img: "the iron throne.jfif" },
+          { num: 2, title: "Whispers in the Courtyard", duration: "49m", desc: "A intercepted letter reveals a traitor among the king's closest council members.", img: "whisper.jfif" },
+          { num: 3, title: "The Northern Siege", duration: "58m", desc: "Border fortresses come under attack as winter cuts off vital supply routes.", img: "the north.webp" }
+        ]
+      },
+      signal: {
+        title: "Zero Signal",
+        match: "96% Match",
+        year: "2026",
+        rating: "U/A 16+",
+        seasons: "2 Seasons",
+        desc: "When an encrypted satellite broadcast hijacks every screen across Bengaluru, a cybersecurity analyst races against time to trace the source.",
+        cast: "Vikrant Massey, Radhika Apte, Kay Kay Menon",
+        genre: "Cyber Thriller, Sci-Fi, Suspense",
+        banner: "zero signal.jfif",
+        episodes: [
+          { num: 1, title: "Blackout", duration: "46m", desc: "A 12-second global power grid glitch leaves behind a hidden cryptographic key.", img: "blackout.webp" },
+          { num: 2, title: "Ghost Server", duration: "51m", desc: "The investigation leads to an abandoned data center buried beneath the city.", img: "ghost server.jfif" },
+          { num: 3, title: "Override", duration: "48m", desc: "With their own systems compromised, the team goes off-grid to stop the final upload.", img: "override.jfif" }
+        ]
+      },
+      kitchen: {
+        title: "Panchayat",
+        match: "95% Match",
+        year: "2025",
+        rating: "U",
+        seasons: "4 Seasons",
+        desc: "Sixteen top chefs from across India compete in intense regional culinary challenges where one wrong spice blend means elimination.",
+        cast: "Chef Ranveer Brar, Garima Arora, Gaggan Anand",
+        genre: "Reality TV, Food & Travel, Competition",
+        banner: "https://unsplash.com",
+        episodes: [
+          { num: 1, title: "Street Food Showdown", duration: "42m", desc: "Contestants reinvent classic Delhi and Mumbai street snacks in just 45 minutes.", img: "https://unsplash.com" },
+          { num: 2, title: "The Royal Banquet", duration: "47m", desc: "Two teams must prepare a seven-course heritage feast for 50 guest judges.", img: "https://unsplash.com" },
+          { num: 3, title: "Mystery Box", duration: "44m", desc: "Rare coastal ingredients push the remaining chefs out of their comfort zones.", img: "https://unsplash.com" }
+        ]
+      },
+      monsoon: {
+        title: "Panchayat",
+        match: "99% Match",
+        year: "2026",
+        rating: "A",
+        seasons: "1 Season",
+        desc: "Panchayat is a hit Hindi comedy-drama series from The Viral Fever that follows engineering graduate Abhishek Tripathi as he takes a low-paying job as a Gram panchayat secretary in the fictional Uttar Pradesh village of Phulera",
+        cast: "Jitendra Kumar, Raghubir Yadav, Neena Gupta, Chandan Roy, and Faisal Malik",
+        genre: "comedy,society well fair",
+        banner: "panchayat.jfif",
+        episodes: [
+          { num: 1, title: "Gram Panchayat Phulera ", duration: "55m", desc: " Abhishek Tripathi arrives in Phulera to take over as panchayat secretary, and his first day goes much worse than expected", img: "gram.jfif" },
+          { num: 2, title: "Bhootha Ped", duration: "52m", desc: " Frequent power cuts mess with Abhishek's CAT prep, pushing him to tackle the issue head-on.", img: "bhooth.jfif" },
+          { num: 3, title: "Chakke Wali Kursi", duration: "59m", desc: "A new rolling office chair makes Abhishek's workday comfier while accidentally shaking up the office hierarchy.", img: "chakke.jpg" }
+        ]
+      }
+    };
+
+    // Read ?show= from URL
+    const params = new URLSearchParams(window.location.search);
+    const key = params.get("show") || "crown";
+    const data = shows[key] || shows.crown;
+
+    // Populate Show Banner
+    document.title = `${data.title} - Netflix Clone`;
+    document.getElementById("show-title").textContent = data.title;
+    document.getElementById("show-match").textContent = data.match;
+    document.getElementById("show-year").textContent = data.year;
+    document.getElementById("show-rating").textContent = data.rating;
+    document.getElementById("show-seasons").textContent = data.seasons;
+    document.getElementById("show-desc").textContent = data.desc;
+    document.getElementById("show-cast").textContent = data.cast;
+    document.getElementById("show-genre").textContent = data.genre;
+    document.getElementById("show-banner").style.backgroundImage =
+      `linear-gradient(to right, rgba(255,255,255,0.96) 40%, rgba(255,255,255,0.25)), url('${data.banner}')`;
+
+    // Render Episode Cards
+    const container = document.getElementById("episodes-container");
+    container.innerHTML = data.episodes.map(ep => `
+      <div class="episode-card">
+        <div class="episode-num">${ep.num}</div>
+        <img src="${ep.img}" alt="${ep.title}">
+        <div class="episode-info">
+          <div class="episode-top">
+            <h3>${ep.title}</h3>
+            <span>${ep.duration}</span>
+          </div>
+          <p>${ep.desc}</p>
+        </div>
+      </div>
+    `).join("");
+  </script>
+
+</body>
+</html>

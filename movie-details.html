@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Details - Netflix Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="project.html" class="logo" style="text-decoration: none;">NETFLIX</a>
+    <a href="project.html" class="btn-back">&larr; Back to Browse</a>
+  </header>
+
+  <!-- Netflix-Style Movie Hero Banner -->
+  <section class="movie-hero" id="movie-banner">
+    <div class="movie-hero-content">
+      <span class="badge">NETFLIX ORIGINAL</span>
+      <h1 id="movie-title">Loading...</h1>
+      
+      <!-- Metadata Row (Match Score, Year, Age Rating, Duration) -->
+      <div class="movie-meta">
+        <span class="match-score" id="movie-match">98% Match</span>
+        <span id="movie-year">2026</span>
+        <span class="age-badge" id="movie-rating">U/A 16+</span>
+        <span id="movie-duration">2h 14m</span>
+        <span class="hd-badge">4K Ultra HD</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="movie-actions">
+        <button class="btn-play">&#9654; Play</button>
+        <button class="btn-mylist">+ My List</button>
+      </div>
+
+      <!-- Synopsis -->
+      <p class="movie-desc" id="movie-desc">Movie description goes here.</p>
+
+      <!-- Cast & Genres -->
+      <div class="movie-credits">
+        <p><strong>Starring:</strong> <span id="movie-cast">Actor 1, Actor 2</span></p>
+        <p><strong>Genres:</strong> <span id="movie-genre">Drama</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- More Like This Section -->
+  <main class="content">
+    <h2>More Like This</h2>
+    <div class="row-posters">
+      <a href="movie-details.html?movie=cinema" class="poster-link">
+        <div class="poster-card">
+          <img src="" alt="">
+          <div class="poster-info">
+            <h3>Spider-man:brand new day </h3>
+            <span>2026 &bull; Drama</span>
+          </div>
+        </div>
+      </a>
+      <a href="movie-details.html?movie=lens" class="poster-link">
+        <div class="poster-card">
+          <img src="WhatsApp Image 2026-12-28 at 10.04.50 PM.jpeg" alt="Behind the Lens">
+          <div class="poster-info">
+            <h3>Off Campus</h3>
+            <span>2026 &bull; series</span>
+          </div>
+        </div>
+      </a>
+      <a href="movie-details.html?movie=kingdom" class="poster-link">
+        <div class="poster-card">
+          <img src="kingdom of shadows.jpg" alt="Kingdom of Shadows">
+          <div class="poster-info">
+            <h3>Kingdom of Shadows</h3>
+            <span>2025 &bull; Fantasy</span>
+          </div>
+        </div>
+      </a>
+      <a href="movie-details.html?movie=neon" class="poster-link">
+        <div class="poster-card">
+          <img src="neon horizon.jfif" alt="Neon Horizon">
+          <div class="poster-info">
+            <h3>Neon Horizon</h3>
+            <span>2026 &bull; Sci-Fi</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <!-- Data for All 4 Movies -->
+  <script>
+    const movies = {
+      cinema: {
+        title: "Spider-man:brand new day",
+        match: "98% Match",
+        year: "2026",
+        rating: "U/A 13+",
+        duration: "2h 18m",
+        desc: "Forgotten PETER PARKER 2ho works full time as a street level hreo in new york until mounting isolation,an uncontrolled physical shift,and a telepathic threat pull him into a brutal conflict.",
+        cast: " Tom Holland,Zendaya",
+        genre: "Superhero action adventure",
+        banner: "WhatsApp Image 2026-12-22 at 10.23.10 AM.jpeg"
+      },
+      lens: {
+        title: "Off campus",
+        match: "94% Match",
+        year: "2026",
+        rating: "18+",
+        duration: "1h 45m",
+        desc: "college romance drama series on Prime Video (premiered May 13, 2026) adapted from Elle Kennedy's bestselling Off-Campus book series, following Briar University hockey players and the women in their lives.",
+        cast: "Ella Bright,Belmont Cameli,Mika Abdalla,Stephen Kalyn,Antonio Cipriano,Jalen Thomas Brooks,Josh Heuston",
+        genre: "Romantic Drama,Sport drama",
+        banner: "WhatsApp Image 2026-12-28 at 10.04.50 PM.jpe"
+      },
+      kingdom: {
+        title: "Kingdom of Shadows",
+        match: "97% Match",
+        year: "2025",
+        rating: "U/A 16+",
+        duration: "2h 32m",
+        desc: "When an ancient eclipse awakens a forgotten realm, an exiled warrior must unite rival clans before eternal darkness consumes the empire.",
+        cast: "Rohan Verma, Ananya Sen, Devansh Malhotra",
+        genre: "Fantasy, Action, Adventure",
+        banner: "kingdom of shadows.jpg"
+      },
+      neon: {
+        title: "Neon Horizon",
+        match: "99% Match",
+        year: "2026",
+        rating: "A",
+        duration: "2h 08m",
+        desc: "In a rain-drenched cybernetic metropolis of 2089, a rogue memory detective uncovers a conspiracy that threatens to rewrite human consciousness.",
+        cast: "Karan Nair, Tara Deshmukh, Arjun Gill",
+        genre: "Sci-Fi, Cyberpunk, Thriller",
+        banner: "neon horizon.jfif"
+      }
+    };
+
+    // Read ?movie= from URL (default to 'cinema' if opened directly)
+    const params = new URLSearchParams(window.location.search);
+    const key = params.get("movie") || "cinema";
+    const data = movies[key] || movies.cinema;
+
+    // Populate page content
+    document.title = `${data.title} - Netflix Clone`;
+    document.getElementById("movie-title").textContent = data.title;
+    document.getElementById("movie-match").textContent = data.match;
+    document.getElementById("movie-year").textContent = data.year;
+    document.getElementById("movie-rating").textContent = data.rating;
+    document.getElementById("movie-duration").textContent = data.duration;
+    document.getElementById("movie-desc").textContent = data.desc;
+    document.getElementById("movie-cast").textContent = data.cast;
+    document.getElementById("movie-genre").textContent = data.genre;
+    document.getElementById("movie-banner").style.backgroundImage = 
+      `linear-gradient(to right, rgba(255,255,255,0.96) 40%, rgba(255,255,255,0.25)), url('${data.banner}')`;
+  </script>
+
+</body>
+</html>
